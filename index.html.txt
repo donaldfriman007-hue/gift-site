@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Подарок 🎁</title>
+
+<style>
+body {
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top, #1f2937, #0b1020);
+overflow:hidden;
+font-family: Arial;
+color:white;
+}
+
+.box {
+font-size:120px;
+cursor:pointer;
+transition:0.5s;
+animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-20px); }
+}
+
+.hidden {
+display:none;
+text-align:center;
+}
+
+h1 {
+font-size:40px;
+margin-top:20px;
+animation: pop 1s ease forwards;
+}
+
+@keyframes pop {
+from { transform: scale(0); opacity:0; }
+to { transform: scale(1); opacity:1; }
+}
+
+.confetti {
+position:fixed;
+width:10px;
+height:10px;
+background:red;
+top:0;
+animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+to { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="gift" class="box">🎁</div>
+
+<div id="msg" class="hidden">
+<h1>🎉 С днюхой, Санечка! 🎂</h1>
+<p>Пусть всё будет круто! 🥳</p>
+</div>
+
+<script>
+const gift = document.getElementById("gift");
+const msg = document.getElementById("msg");
+
+gift.onclick = () => {
+gift.style.display = "none";
+msg.classList.remove("hidden");
+createConfetti();
+};
+
+function createConfetti(){
+for(let i=0;i<50;i++){
+let c = document.createElement("div");
+c.classList.add("confetti");
+c.style.left = Math.random()*100 + "vw";
+c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+c.style.animationDuration = (Math.random()*3+2)+"s";
+document.body.appendChild(c);
+}
+}
+</script>
+
+</body>
+</html>
